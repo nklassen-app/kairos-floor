@@ -19,7 +19,8 @@
       "mcp__claude-in-chrome",
       "mcp__computer-use",
       "mcp__Claude_Browser",
-      "mcp__remote-devices"
+      "mcp__remote-devices",
+      "mcp__claude-code-remote__set_session_title"
     ]
   },
   "hooks": {
@@ -42,6 +43,16 @@
           {
             "type": "command",
             "command": "for d in \"$(dirname \"$(readlink -f \"$HOME/.claude/settings.json\")\")/..\" \"$CLAUDE_PROJECT_DIR\" \"$CLAUDE_PROJECT_DIR/..\" \"$CLAUDE_PROJECT_DIR/../kairos_v3\"; do s=\"$d/kairos-foundation/scripts/session_guard.py\"; [ -f \"$s\" ] && exec python3 \"$s\"; done; grep -qE 'push|gh pr merge' && { echo 'Blocked: session_guard.py is not on this device, so pushes and merges are blocked. Commit and tell N.' >&2; exit 2; }; exit 0",
+            "timeout": 20
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__claude-code-remote__list_sessions|mcp__claude-code-remote__create_session",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "for d in \"$(dirname \"$(readlink -f \"$HOME/.claude/settings.json\")\")/..\" \"$CLAUDE_PROJECT_DIR\" \"$CLAUDE_PROJECT_DIR/..\" \"$CLAUDE_PROJECT_DIR/../kairos_v3\"; do s=\"$d/kairos-foundation/scripts/session_guard.py\"; [ -f \"$s\" ] && { python3 \"$s\" && exit 0; echo 'Blocked: session_guard.py did not pass this call, so it is refused.' >&2; exit 2; }; done; echo 'Blocked: session_guard.py is not on this device, so the session list and a new session are refused. Tell N.' >&2; exit 2",
             "timeout": 20
           }
         ]
