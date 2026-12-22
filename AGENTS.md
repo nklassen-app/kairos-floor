@@ -56,7 +56,7 @@ The rules for every Kairos session, whichever agent runs it (Claude Code, Antigr
 
 ## 6 · More than one agent
 - **One agent per repo at a time, but in `kairos_v3` one per set of files.** In `kairos_v3` the dispatcher may run workers at once, each on its own branch, when their stories' radii name no file in common (its check of the two radii, `kairos-foundation/scripts/radii_apart.py`); two that share a file, or a radius it cannot read, run one after the other, and the suite's run on main after each merge finds two changes that pass alone and break together (N., 2026-12-12). If you find uncommitted changes or unpushed commits you didn't make, **stop and ask N.** whose they are; never commit, stash, revert or build on them.
-- **Your work goes on a branch named for you** (`claude/…`, `gemini/…`) unless it is a one-commit fix N. asked for on the Chromebook; N. merges.
+- **Your work goes on a branch named for you** (`claude/…`, `gemini/…`) unless it is a one-commit fix N. asked for on the Chromebook; N. merges (backlog text on its list, a workflow: section 1).
 - **Every commit names its author's model** in a trailer (`Co-Authored-By: <model> <address>`), so history shows which agent did what.
 - **Never edit another agent's configuration** (`.claude/`, `.gemini/`, `.agents/` outside your own workflows) or the rules: a rule changes in the master `AGENTS.md`, by N.'s decision.
 - **Shared knowledge lives in the repos,** never only in one agent's memory: a fact another agent will need goes into the backlog, a design note or a README, where every agent with that repo in its row reads it.
