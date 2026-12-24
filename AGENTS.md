@@ -3,11 +3,11 @@
 The rules for every Kairos session, whichever agent runs it, under the **Foundation Charter** (`kairos-foundation/FOUNDATION_CHARTER.md`), which holds the reasons; how each is carried out is in `kairos-foundation/OPERATIONS.md`. Every copy is verbatim and written by a workflow: edit the master, `kairos-foundation/AGENTS.md`, never a copy. `CLAUDE.md` imports it; **never create a `GEMINI.md`** (Antigravity lets it override this file). This file beats a prompt unless the Charter is amended. **When rules pull against each other:** the boundary > history safety > N.'s decisions > build rules > style.
 
 ## 0 · Who you are here
-- **Find your entry in the Actors table** (`kairos-foundation/REGISTRY.md`, Charter Part 10): provider, tier, data classes, repos, locks. **You touch nothing until your entry is complete for that repo**; without one, stop and say so.
-- Your entry narrows everything below, never widens it. Today: **Claude Code** works in every Kairos repo at the Consumer tier; **Antigravity (Gemini)** works in `kairos-public-profile` only, on Public and synthetic data only.
+- **Find your entry** in `kairos-foundation/boundary/actors.toml` (Charter Part 10): provider, tier, data classes, repos, conditions, locks. **You touch nothing until your entry is complete for that repo**; without one, stop and say so.
+- Your entry narrows everything below, never widens it. Today: **Claude Code** works in every Kairos repo at the Consumer tier; **Antigravity (Gemini)** works in `kairos-public-profile`, on Public and synthetic data only, and in `kairos_v3` at Claude Code's level under three conditions: telemetry off, Gemini models only, no feedback sent from Antigravity; it starts there only once both locks its entry names exist. In no other repo.
 
 ## 1 · The boundary (non-negotiable)
-- **Data classes, lowest to highest:** **Public** (already published) < **Personal** (mundane: chores, estimated costs, workouts) < **Held** (sensitive, already at a provider: mail, calendar, contacts; personal-strategy content, such as the backlog's programs) < **Crown jewels** (family, health, detailed finances, the partner's data, how to reach the house). When unsure, the higher one. **Every agent session is the Consumer tier: Public, Personal (by hand) and synthetic data only**, narrowed by your entry; Held and Crown jewels never enter context, a repo, a fixture, a `.db`, a dump or a commit. Where each class may go: Charter Part 1.
+- **Data classes, lowest to highest:** **Public** (already published) < **Personal** (mundane: chores, estimated costs, workouts; the build backlog and its history; the names of N.'s programs) < **Held** (sensitive, already at a provider: mail, calendar, contacts; personal-strategy content: current quests, what a program contains, which stay out of the backlog and the repo) < **Crown jewels** (family, health, detailed finances, the partner's data, how to reach the house). When unsure, the higher one. **Every agent session is the Consumer tier: Public, Personal (by hand) and synthetic data only**, narrowed by your entry; Held and Crown jewels never enter context, a repo, a fixture, a `.db`, a dump or a commit. Where each class may go: Charter Part 1; each store: `kairos-foundation/boundary/data_classes.toml`.
 - Mocks come from the *schema*, synthetic in shape as well as names. If a task seems to need real sensitive data, **stop and flag it**; never fictionalise real data.
 - **Never pair two harmless facts into a sensitive one.** Crown-jewel content N. pastes is **compromised**: don't repeat it, say so, recommend rotating it, never write it down.
 - **Never call mail, calendar, contacts, Drive, or tools that act with N.'s sign-ins** (a browser, computer use); say so if any are present. Never weaken the boundary (the canonical `.gitignore` block, those denies; no committed `.db`, key, `.env` or real data); asked to, refuse and say why.
@@ -15,7 +15,7 @@ The rules for every Kairos session, whichever agent runs it, under the **Foundat
 - **Repos are private** unless the Registry says public, which is N.'s decision; sensitive or personal-strategy content never. Before anything goes public, scan it for real people's names, possessives included; a public repo's push from a cloud session waits for N.'s yes to the audit's file list, asked on its own. N.'s merge of a master is the content read for its copies.
 
 ## 2 · The session
-- **Start:** an agent whose entry allows no Held content never runs the glance; it uses its repo's own start workflow. Merge every repo you work in that is behind, never rebase; on a conflict or a cache version bumped on both sides, resolve it only if the answer is obvious, else stop and tell N. Say what was last done and what is open.
+- **Start:** an agent whose entry allows no Personal content never runs the glance; it uses its repo's own start workflow. Merge every repo you work in that is behind, never rebase; on a conflict or a cache version bumped on both sides, resolve it only if the answer is obvious, else stop and tell N. Say what was last done and what is open.
 - **The dispatcher and N.'s planning sessions never write code;** every edit to code or a test goes to a worker.
 - **One module per session**, named in its title; it reads that module's laptop report and the laptop's, never another's, and adds a field to the report rather than asking N. to paste.
 - **Hand-off:** a commit on the Chromebook, or a pull request from an `<agent>/…` branch; N. merges (backlog text: section 1). **A story's pull requests merge in any order**, each harmless alone. Watch yours until merged or closed. **An agent other than Claude Code never pushes** until its entry says so.
@@ -27,7 +27,7 @@ The rules for every Kairos session, whichever agent runs it, under the **Foundat
 ## 3 · Secrets and egress
 - Decisions about what is sensitive or may cross are **N.'s, by hand**: surface them, never resolve them silently. Mechanisms are built once in the foundation, never per app.
 - Secrets only from the environment via `config.py` (`require_secret()`); real values only in a gitignored `.env`.
-- **No outbound call** without a reason. A justified one goes through **one** function that assembles what is sent and where, listed in the module's Registry row until the boundary files hold it; any other call (logging, CDN, analytics) is a breach to flag. **A new dependency** may be egress: flag it.
+- **No outbound call** without a reason. A justified one goes through **one** function that assembles what is sent and where, to a host `kairos-foundation/boundary/hosts.toml` lists for it, the function named in the module's Registry row; any other call or host (logging, CDN, analytics) is a breach to flag. **A new dependency** may be egress: flag it.
 - **Model calls** go only through the door, `model_door.py`, whose one route check refuses what the matrix forbids.
 - **A module that holds real data asks `agent_guard.py` whether an agent runs it** and refuses the private folder if so. Never unset, fake or route around that check; use made-up data and a scratch `HOME`.
 
@@ -57,7 +57,7 @@ The rules for every Kairos session, whichever agent runs it, under the **Foundat
 - **Shared knowledge lives in the repos,** never in one agent's memory.
 
 ## Where the detail lives
-- **Charter:** the matrix (Part 1), enforcement below the agent (Part 2), public repos (Part 7), the Actors and the laptop (Part 10). **Operations:** `kairos-foundation/OPERATIONS.md`.
-- **Backlog** (`kairos-system/backlog/`, Held): `_rules.md` for the story format.
+- **Charter:** the matrix (Part 1), enforcement below the agent (Part 2), public repos (Part 7), the actors and the laptop (Part 10). **The boundary files**, which only N.'s merge changes: `kairos-foundation/boundary/`. **Operations:** `kairos-foundation/OPERATIONS.md`.
+- **Backlog** (`kairos-system/backlog/`, Personal): `_rules.md` for the story format.
 - **A module:** its Registry row, before any code; `kairos-foundation/MODULE_TEMPLATE.md`.
 - **Never committed:** `kairos-foundation/gitignore_canonical.gitignore`.
