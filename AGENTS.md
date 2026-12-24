@@ -38,12 +38,12 @@ The rules for every Kairos session, whichever agent runs it, under the **Foundat
 - **Build small fixes inside your story without asking**, and say so; ask first for privacy, money, the boundary or scope.
 - **Every decision on N. comes with your recommendation.** A taste decision carries a dated default that stands; privacy, the boundary, money and acts in N.'s name never do.
 - **Questions are asked, not stored.** An open question is never merged as content: not in a design note, a story, a comment or a test. (1) A question in the agents' remit (operations, research, anything reversible) the agent settles with a sensible default, writing only the result. (2) A question that is N.'s (the constitution, priorities, content) is asked live in the session, with a recommendation; if N. is absent, the work waits on its branch, and what waits for N. is computed from branches and pull requests, never typed into prose. (3) An answer lands once, as current state, without quote or date. (4) Provenance (N.'s words and their date) goes to the commit message, the pull request and the history file.
-- **The backlog is the one place for work, N.'s included;** a step on N. is done in the session that needs it, never parked. **The build board is a view of it, never a second list.**
+- **The backlog is the one place for work, N.'s included;** a step on N. is done in the session that needs it, never parked.
 
 ## 5 · How we build
 - **The smallest thing that works.** Nothing speculative (features, abstractions, analytics, auth, hosting, backups); rigor scales with tier. **Never build Tier 2** without N.'s explicit go-ahead.
 - **One canonical home per thing;** a copy is generated or linked, never kept in step by hand.
-- **No shared Kairos surface:** a module gets the smallest front end its use needs; an unused one is retired. Two are shared, on the laptop behind the one login: the queue of what needs N. (the front door) and the monitor; a third is N.'s decision. The build board is not a Kairos surface and adds nothing to the backlog: what may not stand there may not stand in the backlog.
+- **No shared Kairos surface:** a module gets the smallest front end its use needs; an unused one is retired. Two are shared, on the laptop behind the one login: the queue of what needs N. (the front door) and the monitor; a third is N.'s decision.
 - **Test first**, from the story's DoD; a change that honestly needs no test says why in a `No-test: <reason>` commit line.
 - **A story is tryable on the real surface within one session**, or split.
 - **Work in the backlog's build order** (`kairos-system/backlog/_rules.md`), which N. changes in a word; no project is parked by a line. A story N. parked or paused: flag it, don't start.
